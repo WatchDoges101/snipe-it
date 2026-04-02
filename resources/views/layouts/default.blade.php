@@ -1061,6 +1061,12 @@
                                     </a>
                                 </li>
                             @endcan
+                            <li aria-hidden="true"{!! (request()->is('passwords*') ? ' class="active"' : '') !!}>
+                                <a href="{{ route('passwords.index') }}" {{$snipeSettings->shortcuts_enabled == 1 ? "accesskey=6" : ''}} tabindex="-1" data-tooltip="true" data-placement="bottom" data-title="Passwords">
+                                    <x-icon type="password" class="fa-fw" />
+                                    <span class="sr-only">Passwords</span>
+                                </a>
+                            </li>
 
                             @can('index', \App\Models\Asset::class)
                                 <li>

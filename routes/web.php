@@ -21,6 +21,7 @@ use App\Http\Controllers\UploadedFilesController;
 use App\Http\Controllers\ManufacturersController;
 use App\Http\Controllers\ModalController;
 use App\Http\Controllers\NotesController;
+use App\Http\Controllers\PasswordEntriesController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportTemplatesController;
 use App\Http\Controllers\ReportsController;
@@ -101,6 +102,43 @@ Route::group(['middleware' => 'auth'], function () {
     * Departments
     */
     Route::resource('departments', DepartmentsController::class);
+
+    Route::get('passwords', [PasswordEntriesController::class, 'index'])
+        ->name('passwords.index')
+        ->breadcrumbs(fn (Trail $trail) =>
+        $trail->parent('home')
+            ->push('Passwords Dashboard', route('passwords.index'))
+        );
+
+    Route::get('passwords/create', [PasswordEntriesController::class, 'create'])
+        ->name('passwords.create')
+        ->breadcrumbs(fn (Trail $trail) =>
+        $trail->parent('passwords.index')
+            ->push('New Entry', route('passwords.create'))
+        );
+
+    Route::post('passwords', [PasswordEntriesController::class, 'store'])
+        ->name('passwords.store');
+
+    Route::get('passwords/{passwordEntry}', [PasswordEntriesController::class, 'show'])
+        ->name('passwords.show')
+        ->breadcrumbs(fn (Trail $trail, \App\Models\PasswordEntry $passwordEntry) =>
+        $trail->parent('passwords.index')
+            ->push($passwordEntry->name, route('passwords.show', $passwordEntry))
+        );
+
+    Route::get('passwords/{passwordEntry}/edit', [PasswordEntriesController::class, 'edit'])
+        ->name('passwords.edit')
+        ->breadcrumbs(fn (Trail $trail, \App\Models\PasswordEntry $passwordEntry) =>
+        $trail->parent('passwords.index')
+            ->push($passwordEntry->name, route('passwords.edit', $passwordEntry))
+        );
+
+    Route::put('passwords/{passwordEntry}', [PasswordEntriesController::class, 'update'])
+        ->name('passwords.update');
+
+    Route::delete('passwords/{passwordEntry}', [PasswordEntriesController::class, 'destroy'])
+        ->name('passwords.destroy');
 });
 
 /*

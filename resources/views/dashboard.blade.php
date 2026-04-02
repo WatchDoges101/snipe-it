@@ -126,15 +126,15 @@
     </div><!-- ./col -->
 
     <div class="col-lg-2 col-xs-6">
-        <!-- small users box -->
-        <a href="{{ route('users.index') }}">
-            <div class="dashboard small-box bg-light-blue">
+        <!-- small passwords box -->
+        <a href="{{ route('passwords.index') }}">
+            <div class="dashboard small-box bg-yellow">
                 <div class="inner">
-                    <h3>{{ number_format($counts['user']) }}</h3>
-                    <p>{{ trans('general.people') }}</p>
+                    <h3>&nbsp;</h3>
+                    <p>Passwords</p>
                 </div>
                 <div class="icon" aria-hidden="true">
-                    <x-icon type="users" />
+                    <x-icon type="password" />
                 </div>
                 <span class="small-box-footer">
                     {{ trans('general.view_all') }}
