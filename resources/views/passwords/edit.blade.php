@@ -11,7 +11,7 @@ Edit Password Entry
     $cancelUrl = $selectedReturnTo === 'entry' ? route('passwords.show', $entry) : route('passwords.index');
 @endphp
 <div class="row">
-    <div class="col-md-8 col-md-offset-2">
+    <div class="col-md-12">
         <form method="POST" action="{{ route('passwords.update', $entry) }}" class="form-horizontal" autocomplete="off">
             @csrf
             @method('PUT')
@@ -23,8 +23,8 @@ Edit Password Entry
                     @include('passwords._form', ['entry' => $entry])
 
                     <div class="form-group {{ $errors->has('return_to') ? 'has-error' : '' }}">
-                        <label for="return_to" class="col-md-3 control-label">Return To</label>
-                        <div class="col-md-7">
+                        <label for="return_to" class="col-md-12 control-label" style="text-align:left;">Return To</label>
+                        <div class="col-md-12">
                             <select class="form-control" id="return_to" name="return_to">
                                 <option value="index" {{ $selectedReturnTo === 'index' ? 'selected' : '' }}>Passwords Dashboard</option>
                                 <option value="entry" {{ $selectedReturnTo === 'entry' ? 'selected' : '' }}>This Password Entry</option>

@@ -7,7 +7,7 @@ New Password Entry
 
 @section('content')
 <div class="row">
-    <div class="col-md-8 col-md-offset-2">
+    <div class="col-md-12">
         <form method="POST" action="{{ route('passwords.store') }}" class="form-horizontal" autocomplete="off">
             @csrf
             <div class="box box-default">
