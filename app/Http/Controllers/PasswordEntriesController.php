@@ -16,11 +16,29 @@ class PasswordEntriesController extends Controller
 
         $entries = PasswordEntry::query()
             ->where('user_id', Auth::id())
-            ->when($search !== '', function ($query) use ($search) {
-                $query->where('name', 'like', '%'.$search.'%');
-            })
             ->orderBy('name')
             ->get();
+
+        if ($search !== '') {
+            $needle = mb_strtolower($search);
+
+            $entries = $entries->filter(function (PasswordEntry $entry) use ($needle) {
+                if (str_contains(mb_strtolower((string) $entry->name), $needle)) {
+                    return true;
+                }
+
+                foreach (($entry->fields ?? []) as $login) {
+                    $title = mb_strtolower((string) ($login['title'] ?? $login['key'] ?? ''));
+                    $username = mb_strtolower((string) ($login['username'] ?? ''));
+
+                    if (str_contains($title, $needle) || str_contains($username, $needle)) {
+                        return true;
+                    }
+                }
+
+                return false;
+            })->values();
+        }
 
         return view('passwords.index', compact('entries', 'search'));
     }

@@ -17,8 +17,8 @@ Passwords
                 <div class="col-sm-8">
                     <form method="GET" action="{{ route('passwords.index') }}" class="form-inline" role="search">
                         <div class="form-group" style="margin-right: 8px; margin-bottom: 8px;">
-                            <label for="search" class="sr-only">Search Names</label>
-                            <input type="text" class="form-control" id="search" name="search" value="{{ $search ?? '' }}" placeholder="Search names" style="min-width: 280px;">
+                            <label for="search" class="sr-only">Search Names, Login Titles, or Usernames</label>
+                            <input type="text" class="form-control" id="search" name="search" value="{{ $search ?? '' }}" placeholder="Search names, login titles, or usernames" style="min-width: 280px;">
                         </div>
                         <button type="submit" class="btn btn-default btn-sm" style="margin-bottom: 8px;">
                             <x-icon type="search" /> Search
